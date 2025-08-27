@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medikamente</title>
+
+  <!-- Base styles used across the site -->
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/layout.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <!-- Page styles (kept minimal; only meds-specific rules) -->
+  <link rel="stylesheet" href="css/medikamentenprofil-style.css?v=2">
+
+  <!-- Icons for the delete button -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+
+
+<body class="meds">
+  <main class="hero">
+    <section class="overlay">
+      <h1>Medikamente</h1>
+
+      <form id="medForm" class="med-form" autocomplete="off">
+        <label for="name">Medikamentenname:</label>
+        <input id="name" type="text" placeholder="z. B. Ibuprofen" required />
+
+        <label for="dosage">Dosierung:</label>
+        <input id="dosage" type="text" placeholder="z. B. 400 mg" required />
+
+        <label for="frequency">Wie oft:</label>
+        <select id="frequency">
+          <option value="täglich">täglich</option>
+          <option value="wöchentlich">wöchentlich</option>
+          <option value="monatlich">monatlich</option>
+        </select>
+
+        <!-- Weekday row; shown only when frequency = 'wöchentlich' -->
+        <div id="weekdayRow" hidden>
+          <label for="weekday" id="weekdayLabel">Wochentag:</label>
+          <select id="weekday">
+            <option value="0">Sonntag</option>
+            <option value="1">Montag</option>
+            <option value="2">Dienstag</option>
+            <option value="3">Mittwoch</option>
+            <option value="4">Donnerstag</option>
+            <option value="5">Freitag</option>
+            <option value="6">Samstag</option>
+          </select>
+        </div>
+
+        <!-- Time row; hidden for weekly -->
+        <div id="timeRow">
+          <label for="time">Uhrzeit:</label>
+          <input id="time" type="time" required />
+        </div>
+
+        <button type="submit" class="primary">+ Hinzufügen</button>
+      </form>
+
+      <h2 style="margin-top:1.25rem">Alle Medikamente</h2>
+      <div id="medList" class="med-list"></div>
+
+      <a href="dashboard.php" class="back-button" style="margin-top:1.25rem">Zurück zum Dashboard</a>
+    </section>
+  </main>
+
+  <script src="js/medikamente.js" defer></script>
+</body>
+</html>

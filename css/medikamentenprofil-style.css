@@ -1,0 +1,230 @@
+/* ——— Medikamente (nur auf dieser Seite) ——— */
+body.meds .overlay form.med-form{
+  display: grid !important;
+  grid-template-columns: 1fr;
+  row-gap: .75rem;
+  text-align: left;
+}
+body.meds .overlay form.med-form > label{
+  color:#fff;
+  font-size:.95rem;
+  margin-top:.5rem;
+}
+body.meds .overlay form.med-form > input,
+body.meds .overlay form.med-form > select,
+body.meds .overlay form.med-form > button{
+  width:100% !important;
+  max-width:100%;
+  border:none;
+  border-radius:30px;
+  background:rgba(255,255,255,.85);
+  padding:.75rem 1rem;
+  font-size:1rem;
+  -webkit-appearance:none; appearance:none;
+}
+/* Select: Pfeil & rechter Abstand */
+body.meds .overlay form.med-form > select{
+  padding-right:2.5rem;
+  background-image:url("data:image/svg+xml,%3Csvg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right .9rem center;
+  background-size:18px 18px;
+}
+
+/* Zeilen, die per [hidden] versteckt werden sollen */
+.med-form [hidden] { display: none !important; }
+
+/* Liste */
+body.meds .med-list{ margin-top:2rem; }
+body.meds .med-list-item{
+  background:rgba(238,234,252,.85);
+  color:#222;
+  padding:.9rem 1rem;
+  border-radius:15px;
+  margin-bottom:.8rem;
+}
+body.meds .med-list-item .title{
+  font-weight:700; margin-bottom:.35rem;
+}
+body.meds .med-list-item .line{
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+}
+body.meds .med-list-item .meta{ color:#333; line-height:1.35; }
+body.meds .med-list-item .delete{
+  background:transparent; border:none; color:#d63636; font-size:1.2rem;
+  cursor:pointer; padding:.25rem .35rem; border-radius:8px; transition:.2s;
+}
+body.meds .med-list-item .delete:hover{
+  color:#ff4d4d; background:rgba(214,54,54,.08);
+}
+body.meds .muted{ color:#fff; opacity:.85; text-align:center; }
+
+/* Zurück-Button im Button-Look */
+body.meds .back-button{
+  display:block; width:100%; padding:.8rem; margin-top:1.25rem;
+  border:2px solid #fff; border-radius:30px; text-align:center; text-decoration:none;
+  font-weight:700; background:#fff; color:#2e318d; transition:.25s ease;
+}
+body.meds .back-button:hover{ background:#2e318d; color:#fff; }
+
+/* --- Force hover for the + Hinzufügen button on this page --- */
+body.meds .primary {
+  border: 2px solid #fff;
+  background: #fff;
+  color: #2e318d;
+  border-radius: 30px;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  transition: background .25s ease, color .25s ease, transform .06s ease;
+  cursor: pointer;
+  line-height: 1;
+}
+
+body.meds .primary:hover,
+body.meds .primary:focus-visible {
+  background: #2e318d;
+  color: #fff;
+}
+
+body.meds .primary:active {
+  transform: translateY(1px);
+}
+
+/* Weekly row helper */
+.weekday-row[hidden] { display: none !important; }
+.weekday-row { margin-top: .5rem; }
+
+/* ——— Make Uhrzeit & Wochentag match the pill style ——— */
+.meds .overlay .med-form input[type="time"],
+.meds .overlay .med-form select#weekday {
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255,255,255,.85);
+  padding: .75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #222;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Weekday select: extra right padding + custom caret */
+.meds .overlay .med-form select#weekday {
+  padding-right: 2.5rem;                    /* room for the arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%231c1f4f'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 18px 18px;
+}
+
+/* Make the whole weekday row spacing consistent when shown */
+#weekdayRow[hidden] { display: none !important; }
+#weekdayRow {
+  margin-top: .75rem;
+}
+
+/* Time input: make the picker icon nicer & bigger cross-browser */
+.meds .overlay .med-form input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: .8;
+  cursor: pointer;
+  margin-right: .25rem;
+  filter: invert(12%);                      /* darker icon on light bg */
+}
+.meds .overlay .med-form input[type="time"]::-webkit-datetime-edit {
+  padding: .25rem 0;
+}
+
+/* Focus ring (consistent with rest of UI) */
+.meds .overlay .med-form input[type="time"]:focus,
+.meds .overlay .med-form select#weekday:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Small devices: keep them comfy */
+@media (max-width: 480px) {
+  .meds .overlay .med-form input[type="time"],
+  .meds .overlay .med-form select#weekday {
+    font-size: 1.05rem;
+    padding: .9rem 1.1rem;
+  }
+}
+
+/* === Make time + weekday exactly as tall as the other pill inputs === */
+:root { --mm-field-h: 48px; }        /* height your other inputs visually have */
+
+.meds .overlay .med-form select#weekday,
+.meds .overlay .med-form input[type="time"] {
+  height: var(--mm-field-h);
+  min-height: var(--mm-field-h);
+  padding: .65rem 1rem;               /* same visual padding as the others */
+  border-radius: 30px;
+  font-size: 1rem;
+  line-height: 1.2;
+  background: rgba(255,255,255,.85);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Weekday caret (keep from overlapping text) */
+.meds .overlay .med-form select#weekday {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%231c1f4f'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 18px 18px;
+}
+
+/* Normalize the internal box that makes time inputs look taller on WebKit */
+.meds .overlay .med-form input[type="time"]::-webkit-datetime-edit,
+.meds .overlay .med-form input[type="time"]::-webkit-date-and-time-value {
+  padding: 0;
+  line-height: calc(var(--mm-field-h) - 2px);
+}
+
+/* Tweak the clock icon so it doesn't stretch the field */
+.meds .overlay .med-form input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: .85;
+  margin-right: .25rem;
+  cursor: pointer;
+  height: 18px;
+  width: 18px;
+  filter: invert(12%);
+}
+
+/* Focus ring consistent with the rest */
+.meds .overlay .med-form select#weekday:focus,
+.meds .overlay .med-form input[type="time"]:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Abstand zwischen "Wochentag" und dem Select wie bei den anderen Feldern */
+#weekdayRow label {
+  display: block;
+  color: #fff;
+  font-size: .95rem;
+  margin-top: .5rem;          /* identisch zu den anderen Labels */
+}
+
+#weekdayRow select {
+  margin-top: .5rem;          /* kleiner Abstand zum Label */
+}
+
+/* Mehr Luft VOR "Uhrzeit" – egal ob #weekdayRow eingeblendet ist oder nicht */
+body.meds .med-form label[for="time"] {
+  display: block;
+  margin-top: 1rem;      /* Abstand von "Wie oft" bzw. #weekdayRow */
+}
+
+/* Abstand ZWISCHEN "Uhrzeit"-Label und dem Zeitfeld */
+body.meds .med-form input[type="time"] {
+  margin-top: .5rem;     /* wie bei den anderen Feldern */
+}
+
+/* Falls andere Regeln das überschreiben: erzwinge die Pillen-Höhe auch hier */
+body.meds .med-form input[type="time"] {
+  height: var(--mm-field-h);
+  min-height: var(--mm-field-h);
+}

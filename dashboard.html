@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/base.css?v=1">
+  <link rel="stylesheet" href="css/layout.css?v=1">   <!-- NEU: zentrale Overlay-Größe -->
+  <link rel="stylesheet" href="css/components.css?v=1">
+  <link rel="stylesheet" href="css/dashboard-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+</head>
+<body>
+  <div class="hero">
+    <div class="overlay overlay--wide">
+      <div class="header">
+        <h1>Hallo, <span id="username"></span></h1>
+        <a href="profile.page.php" class="profile-button" title="Profil">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+
+      <div class="controls">
+        <label for="viewSelect">Ansicht:</label>
+        <select id="viewSelect">
+          <option value="dayGridMonth">Monat</option>
+          <option value="timeGridWeek">Woche</option>
+          <option value="timeGridDay">Tag</option>
+          <option value="listWeek">Liste</option>
+        </select>
+      </div>
+
+      <div id="calendar" class="calendar"></div>
+
+      <h2 style="margin-top:1rem">Meine Medikamente</h2>
+      <div id="medCards" class="med-cards"></div>
+
+      <a href="medikamentenprofil.php" class="manage-button">Verwalten</a>
+
+
+    </div>
+  </div>
+
+  <!-- WICHTIG: KEIN type="module" -->
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

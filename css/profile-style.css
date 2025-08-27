@@ -1,0 +1,35 @@
+/* Seite nutzt base.css + layout.css */
+
+/* Überschrift */
+.overlay h2{ color:#fff; font-size:2rem; font-weight:600; margin-bottom:1.25rem; }
+
+/* Formular */
+.profile-form{ text-align:left; }
+.profile-form label{
+  display:block; color:#fff; font-size:.95rem; margin-top:1rem;
+}
+.profile-form input[type="text"],
+.profile-form input[type="email"],
+.profile-form input[type="password"],
+.profile-form input[type="date"]{
+  width:100%; margin-top:.5rem; border:none; border-radius:30px;
+  background: rgba(255,255,255,.85); padding:.75rem 1rem; font-size:1rem;
+  -webkit-appearance:none; appearance:none;
+}
+
+/* Buttons (kompatibel zu anderen Seiten) */
+.primary,.secondary,button.primary,a.primary,button.secondary,a.secondary{
+  display:inline-block; font-weight:700; text-align:center; text-decoration:none;
+  cursor:pointer; border-radius:30px; transition:.3s; padding:.8rem 1.5rem; border:2px solid #fff;
+  line-height:1; -webkit-appearance:none; appearance:none;
+}
+.primary,button.primary,a.primary{ background:#fff; color:#2e318d; }
+.primary:hover{ background:#2e318d; color:#fff; }
+.secondary,button.secondary,a.secondary{ background:transparent; color:#fff; }
+.secondary:hover{ background:#fff; color:#2e318d; }
+
+/* Button-Reihe */
+.btn-row{ display:flex; gap:12px; justify-content:center; align-items:center; margin-top:1.25rem; margin-bottom:.5rem; }
+.btn-row .primary{ flex:1; }
+/* Abmelden: volle Breite */
+.full{ display:block; width:100%; margin-top:.5rem; }
